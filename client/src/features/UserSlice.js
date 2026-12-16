@@ -1,7 +1,7 @@
 import {createSlice,createAsyncThunk} from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:3002"; //docker
+const API = import.meta.env.VITE_API_URL || "https://postitapp-fall2026-server.onrender.com"; //docker
 
 
 export const login=createAsyncThunk("user/login",async(udata,{rejectWithValue})=>{
