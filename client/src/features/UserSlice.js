@@ -3,7 +3,6 @@ import axios from 'axios';
 
 const API = import.meta.env.VITE_API_URL || "https://postitapp-fall2026-server.onrender.com"; //docker
 
-
 export const login=createAsyncThunk("user/login",async(udata,{rejectWithValue})=>{
     try{
         const response=await axios.post(`${API}/login`,udata);
@@ -29,6 +28,18 @@ export const register=createAsyncThunk("user/register",async(udata,{rejectWithVa
     }
 });
 
+export const updateProfile=createAsyncThunk("user/updateProfile",async(udata,{rejectWithValue})=>{
+    try{
+        const response=await axios.put(`${API}/updateProfile`,udata);
+        if(response.data.user)
+            return response.data;
+        else
+            return rejectWithValue(response?.data?.message||"Unable to update profile");
+    }
+    catch(error){
+        return rejectWithValue(error.response?.data?.message||"Unable to update profile");
+    }
+});
 
 const initialState={
     user:{},
@@ -63,6 +74,9 @@ export const UserSlice=createSlice({
             state.isLoading=false;
             state.isError=true;
             state.message=action.payload;
+        })
+        .addCase(updateProfile.fulfilled,(state,action)=>{
+            state.user=action.payload.user;
         })
         .addCase(register.pending,(state)=>{
             state.isLoading=true;

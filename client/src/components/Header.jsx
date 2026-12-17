@@ -3,7 +3,7 @@ import { FaHome,FaUser, FaSignOutAlt   } from "react-icons/fa";
 import {useDispatch} from 'react-redux';
 import { resetStatus } from '../features/UserSlice';
 
-const Header=()=>{
+const Header=({onHome,onProfile})=>{
     const navigate=useNavigate();
     const dispatch=useDispatch();
     const handleLogout=()=>{
@@ -20,12 +20,12 @@ const Header=()=>{
                     <span className='brand-sub'>Share . Connect</span>
                 </div>
                 <nav className='header-nav'>
-                    <NavLink to="/home" className="nav-icon" title="Home">
+                    <NavLink to="/home" className="nav-icon" title="Home" onClick={onHome}>
                         <FaHome />
                     </NavLink>
-                    <NavLink to="/profile" className="nav-icon" title="Profile">
+                    <button className="nav-icon" title="Profile" onClick={onProfile}>
                         <FaUser />
-                    </NavLink>
+                    </button>
                     <button className='nav-icon' title="Logout" onClick={handleLogout}>
                         <FaSignOutAlt />
                     </button>

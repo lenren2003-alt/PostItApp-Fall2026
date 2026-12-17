@@ -94,6 +94,22 @@ app.post("/register",async(req,res)=>{
     }
 })
 
+app.put("/updateProfile",async(req,res)=>{
+    try{
+        const {email,uname,password,profile}=req.body;
+        const user=await UserModel.findOne({email:email});
+        if(!user)
+            return res.status(404).send({message:"User not found"});
+        if(uname) user.uname=uname;
+        if(profile!==undefined) user.profile=profile;
+        if(password) user.password=await bcrypt.hash(password,10);
+        await user.save();
+        res.send({user:user,message:"Profile Updated"});
+    }
+    catch(error){
+        res.status(500).send({message:"Unable to update profile"});
+    }
+})
 app.post("/savePost",async(req,res)=>{
     try{
             console.log(req.body);

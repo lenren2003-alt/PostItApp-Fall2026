@@ -1,5 +1,5 @@
 import {Col, Container,  Row} from 'reactstrap';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector,useDispatch } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import Header from './Header';
@@ -8,10 +8,12 @@ import SharePost from './SharePost';
 import Posts from './Posts';
 import ActiveUsers from './ActiveUsers';
 import Footer from './Footer';
+import Profile from './Profile';
 
 const Home=()=>{
     const email=useSelector((state)=>state.user.user.email);
     const navigate=useNavigate();
+    const [showProfile,setShowProfile]=useState(false);
 
     useEffect(()=>{
         if(!email)
@@ -21,14 +23,15 @@ const Home=()=>{
     return(
         <>
             <div className='app-shell'>
-                <Header/>
+                <Header onHome={()=>setShowProfile(false)} onProfile={()=>setShowProfile(true)}/>
                 <Container fluid className='dashboard-body home-container'>
                     <Row className='g-4'>
                         <Col className='sidebar-left' lg='3' md='4'>
-                            <User/>
+                            <User onEditProfile={()=>setShowProfile(true)}/>
                         </Col>
                         <Col lg='6' md='8'>
                             <div className='feed-section'>
+                                {showProfile&&<Profile onClose={()=>setShowProfile(false)}/>}
                                 <SharePost/>
                                 <Posts/>
                             </div>
